@@ -12,6 +12,7 @@ et ce projet adhère à [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 ### Ajouté
 - **Réauthentification** : si les identifiants deviennent invalides (mot de passe changé côté Régie), HA propose de les ressaisir sans supprimer l'entrée de configuration
 - **Relevé quotidien à heure fixe** (champ « Heure de relevé quotidienne », défaut `05:00`, à l'installation et dans les options) à la place de l'intervalle glissant : l'heure de relevé ne dépend plus du dernier redémarrage de HA
+- **Écrasement robuste** : si le clear recorder échoue/timeout (120 s), l'import continue quand même (l'anti-doublon protège)
 - **Horodatage des statistiques à 23:00** (heure locale, heure pile requise par HA) au lieu de 00:00 : la conso du jour apparaît en fin de journée dans l'interface Statistiques
 - **Sommes relatives** dans la statistique externe (index − index du premier relevé) : les deltas journaliers restent identiques dans le tableau Énergie, mais plus de pic artificiel du 1er jour (l'index complet compté comme conso d'un seul jour)
 - **Attribution des relevés à leur date réelle de consommation** : les relevés (qui portent `dateReleve` côté API) sont écrits comme **statistique externe** `regiedeseauxmpl:<compteur>` (à sélectionner dans Énergie → Eau) via `async_add_external_statistics`, à la date du `dateReleve` (vérifié contre le site de la Régie) — HA ne permet pas d'antidater un état, et le capteur TOTAL_INCREASING a déjà ses propres statistiques

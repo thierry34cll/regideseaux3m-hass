@@ -59,7 +59,7 @@ from .const import (
 from .coordinator import RegieDesEauxCoordinator
 from .entity import _short_name
 
-CLEAR_TIMEOUT = 30  # seconds
+CLEAR_TIMEOUT = 120  # seconds (recorder queue can be busy at startup)
 
 
 def external_statistic_id(meter_id: str) -> str:
@@ -321,7 +321,16 @@ async def async_import_history(
         try:
             if overwrite:
                 LOGGER.info("Overwrite: clearing existing statistics for %s", statistic_id)
-                await async_clear_statistics(hass, meter_id)  # awaited: no race with the read below
+                try:
+                    # awaited: no race with the read of existing days below
+                    await async_clear_statistics(hass, meter_id)
+                except Exception as clear_err:  # noqa: BLE001
+                    # Never skip the import because the clear failed: the
+                    # anti-duplicate check still prevents exact-duplicate rows.
+                    LOGGER.warning(
+                        "Overwrite: could not clear %s (%s: %s); importing anyway",
+                        statistic_id, type(clear_err).__name__, clear_err,
+                    )
 
             readings = await coordinator.api.async_get_meter_readings(
                 meter_id, days=HISTORY_LOOKBACK_DAYS
