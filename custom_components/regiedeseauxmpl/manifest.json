@@ -14,7 +14,7 @@
     "curl_cffi>=0.6.0"
   ],
   "iot_class": "cloud_polling",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "integration_type": "hub",
   "config_flow": true,
   "single_config_entry": false,

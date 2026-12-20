@@ -7,6 +7,22 @@ et ce projet adhère à [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ---
 
+## [0.3.2] - 2026-11-22
+
+### Corrigé
+- **Horodatage des statistiques à 23:00** (heure pile requise par HA ; 23:30 levait « Invalid timestamp » et annulait tous les imports)
+- **Écrasement robuste** : timeout du clear recorder porté à 120 s, et import poursuivi même si le clear échoue (anti-doublon)
+- Suppression du `CONNECTION_CLASS` déprécié (warning HA 2027.5)
+
+### Ajouté
+- **Logo Marketplace** : `brand/` à la racine du dépôt + nouveau logo (3 gouttes) + sources éditables dans `brand/src/`
+- `codeowners` : @iopsthecloud + @thierry34cll
+
+### Modifié
+- README et manifest (documentation, issue_tracker, badges) pointent vers le fork `thierry34cll/regideseaux3m-hass`
+
+---
+
 ## [0.3.1] - 2026-11-21
 
 ### Ajouté
